@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'variables' as *;
+@use 'mixins';
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: $paper;
+  color: $ink;
+  font-family: $font-body;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+
+  &:hover { opacity: 0.8; }
+}
+
+h1, h2, h3 {
+  font-family: $font-display;
+  letter-spacing: -0.02em;
+  color: $ink;
+}
+
+h4, h5, h6 {
+  font-family: $font-body;
+  color: $ink;
+}
+
+code, pre {
+  font-family: $font-mono;
+}
