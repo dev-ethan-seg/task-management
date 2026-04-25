@@ -1,0 +1,67 @@
+@use 'variables' as *;
+
+.login {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: $space-xl;
+
+  &__title {
+    font-family: $font-display;
+    font-size: $text-h1;
+    color: $ink;
+    margin-bottom: $space-xl;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__label {
+    font-family: $font-mono;
+    font-size: $text-label;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $ink-muted;
+  }
+
+  &__input {
+    font-family: $font-body;
+    font-size: $text-sm;
+    color: $ink;
+    background: $paper-card;
+    border: 1px solid $rule-strong;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: $space-sm;
+    outline: none;
+
+    &:focus {
+      border-color: $accent;
+      box-shadow: 0 0 0 3px rgba(74, 94, 31, 0.12);
+    }
+  }
+
+  &__error {
+    font-size: $text-sm;
+    color: $danger-text;
+  }
+
+  &__submit {
+    font-family: $font-body;
+    font-size: $text-sm;
+    font-weight: 500;
+    background: $accent;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: $space-sm;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+}
