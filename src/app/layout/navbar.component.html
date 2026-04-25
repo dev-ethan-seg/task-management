@@ -1,0 +1,9 @@
+<nav class="navbar">
+  <span class="navbar__logo">ES</span>
+  <div class="navbar__links">
+    <a class="navbar__link" routerLink="/tasks" routerLinkActive="navbar__link--active">Tasks</a>
+    <a class="navbar__link" routerLink="/projects" routerLinkActive="navbar__link--active">Projects</a>
+    <a class="navbar__link" routerLink="/settings" routerLinkActive="navbar__link--active">Settings</a>
+  </div>
+  <button class="navbar__logout" (click)="auth.logout()">Sign out</button>
+</nav>

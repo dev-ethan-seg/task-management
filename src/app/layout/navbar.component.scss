@@ -1,0 +1,56 @@
+@use 'variables' as *;
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: $paper-card;
+  border-bottom: 1px solid $rule;
+  padding: 0 $space-xl;
+  height: 56px;
+
+  &__logo {
+    font-family: $font-display;
+    font-size: 20px;
+    font-style: italic;
+    color: $accent;
+    letter-spacing: -0.01em;
+    margin-right: $space-xl;
+    user-select: none;
+  }
+
+  &__links {
+    display: flex;
+    gap: $space-xs;
+    flex: 1;
+  }
+
+  &__link {
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $ink-muted;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: color 0.15s, background 0.15s;
+
+    &:hover { color: $ink; background: $paper; }
+    &--active { color: $accent; background: $accent-light; }
+  }
+
+  &__logout {
+    font-family: $font-mono;
+    font-size: $text-label;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $ink-muted;
+    background: none;
+    border: 1px solid $rule;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+
+    &:hover { color: $ink; border-color: $rule-strong; }
+  }
+}
