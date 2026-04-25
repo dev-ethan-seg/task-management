@@ -1,0 +1,76 @@
+// ─────────────────────────────────────────────────────────────
+// Design Tokens — Ethan Segovia personal brand
+// Mirrors: portfolio-branding-book.html § Color Palette
+// ─────────────────────────────────────────────────────────────
+
+// ── Ink scale ────────────────────────────────────────────────
+$ink:        #1a1a1a;   // headings, primary text
+$ink-soft:   #3d3d3a;   // body copy, paragraphs — safe for all sizes
+$ink-muted:  #7a7870;   // captions, metadata, labels — 16px min (ratio ~3.8:1)
+$ink-faint:  #b5b3aa;   // decorative rules, disabled — never for readable text
+
+// ── Paper scale ──────────────────────────────────────────────
+$paper:       #f7f5f0;  // page / app background
+$paper-warm:  #ede9e0;  // secondary surface, code bg tint
+$paper-card:  #ffffff;  // card / modal surface
+
+// ── Olive — primary accent ───────────────────────────────────
+$accent:       #4a5e1f; // CTAs, links, highlights, active states
+$accent-mid:   #6b8430; // mid-tone olive — hover states, borders
+$accent-light: #e8efd4; // tinted surface — info blocks, notes
+
+// ── Gold — secondary accent ──────────────────────────────────
+$gold:       #c8960c;   // callouts, badges, "new" indicators — large text only
+$gold-light: #f5e8c0;   // gold tinted surface
+
+// ── Teal — semantic success ───────────────────────────────────
+$teal:       #1a6b5a;   // success states, confirm, finance green
+$teal-light: #d0ebe5;   // success surface tint
+
+// ── Danger / error ────────────────────────────────────────────
+$danger:      #e53e3e;  // destructive actions, error borders
+$danger-bg:   #fed7d7;  // error surface
+$danger-text: #c53030;  // error text on light bg
+
+// ── Rules / borders ──────────────────────────────────────────
+$rule:        rgba(26, 26, 26, 0.12);  // default border
+$rule-strong: rgba(26, 26, 26, 0.25);  // section dividers, heavy borders
+
+// ── Shadows ───────────────────────────────────────────────────
+$shadow-sm: 0 1px 3px rgba(26, 26, 26, 0.08);
+$shadow-md: 0 2px 8px rgba(26, 26, 26, 0.10);
+$shadow-lg: 0 4px 20px rgba(26, 26, 26, 0.12);
+
+// ── Typography ────────────────────────────────────────────────
+$font-display: 'DM Serif Display', serif;     // headings, wordmark
+$font-body:    'Instrument Sans', sans-serif;  // body, UI, nav, labels
+$font-mono:    'DM Mono', monospace;           // code, captions, metadata
+
+// ── Type scale ───────────────────────────────────────────────
+$text-display: clamp(48px, 8vw, 80px);  // hero name
+$text-h1:      clamp(32px, 5vw, 48px);
+$text-h2:      clamp(22px, 3.5vw, 32px);
+$text-h3:      18px;
+$text-body:    16px;
+$text-sm:      14px;
+$text-caption: 12px;
+$text-label:   10px;
+
+// ── Spacing ───────────────────────────────────────────────────
+$space-xs:  4px;
+$space-sm:  8px;
+$space-md:  16px;
+$space-lg:  24px;
+$space-xl:  32px;
+$space-2xl: 48px;
+$space-3xl: 80px;
+
+// ── Radii ─────────────────────────────────────────────────────
+$radius-sm:   4px;   // tags, badges
+$radius-md:   8px;   // cards, modals
+$radius-pill: 12px;  // badge pills
+$radius-none: 0;     // data tables
+
+// ── Breakpoints ───────────────────────────────────────────────
+$bp-mobile: 680px;
+$bp-tablet: 900px;

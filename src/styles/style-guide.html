@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Management — Component Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --ink:          #1a1a1a;
+  --ink-soft:     #3d3d3a;
+  --ink-muted:    #7a7870;
+  --ink-faint:    #b5b3aa;
+  --paper:        #f7f5f0;
+  --paper-warm:   #ede9e0;
+  --paper-card:   #ffffff;
+  --accent:       #4a5e1f;
+  --accent-mid:   #6b8430;
+  --accent-light: #e8efd4;
+  --gold:         #c8960c;
+  --gold-light:   #f5e8c0;
+  --teal:         #1a6b5a;
+  --teal-light:   #d0ebe5;
+  --danger:       #e53e3e;
+  --danger-bg:    #fed7d7;
+  --danger-text:  #c53030;
+  --rule:         rgba(26,26,26,0.12);
+  --rule-strong:  rgba(26,26,26,0.25);
+  --shadow-sm:    0 1px 3px rgba(26,26,26,0.08);
+  --shadow-md:    0 2px 8px rgba(26,26,26,0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── LAYOUT ── */
+.page { max-width: 960px; margin: 0 auto; padding: 80px 60px; }
+@media (max-width: 680px) { .page { padding: 48px 28px; } }
+
+.section {
+  padding: 60px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.section:last-child { border-bottom: none; }
+
+.section-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 12px;
+  margin-top: 32px;
+}
+.label:first-child { margin-top: 0; }
+
+hr.rule { border: none; border-top: 1px solid var(--rule); margin: 40px 0; }
+
+/* ── GRID HELPERS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 680px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════════
+   01 — COLOR
+══════════════════════════════════════════════ */
+.swatch-row { display: flex; border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
+.swatch {
+  flex: 1;
+  height: 72px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: flex-end;
+}
+.swatch-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+  opacity: 0.9;
+}
+.swatch-hex {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  opacity: 0.65;
+  display: block;
+}
+
+.color-meta-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.color-dot { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
+.color-meta-card .name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.color-meta-card .hex  { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-muted); }
+.color-meta-card .role { font-size: 11px; color: var(--ink-muted); }
+
+/* ══════════════════════════════════════════════
+   02 — TYPOGRAPHY
+══════════════════════════════════════════════ */
+.type-scale-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.type-scale-row:last-child { border-bottom: none; }
+.type-scale-code {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-muted);
+  min-width: 80px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ══════════════════════════════════════════════
+   03 — BUTTONS
+══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s, box-shadow 0.15s;
+  line-height: 1;
+}
+.btn:hover { opacity: 0.85; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn--primary   { background: var(--accent);      color: #fff; }
+.btn--secondary { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); }
+.btn--ghost     { background: transparent;         color: var(--ink-soft); border: 1px solid var(--rule); }
+.btn--danger    { background: var(--danger-bg);    color: var(--danger-text); border: 1px solid var(--danger); }
+.btn--sm { font-size: 12px; padding: 6px 14px; }
+.btn--lg { font-size: 16px; padding: 14px 28px; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.component-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* ══════════════════════════════════════════════
+   04 — BADGES
+══════════════════════════════════════════════ */
+.badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.badge--olive    { background: var(--accent-light); color: var(--accent); }
+.badge--gold     { background: var(--gold-light);   color: var(--gold); }
+.badge--teal     { background: var(--teal-light);   color: var(--teal); }
+.badge--danger   { background: var(--danger-bg);    color: var(--danger-text); }
+.badge--neutral  { background: var(--paper-warm);   color: var(--ink-muted); }
+.badge--outline  { background: transparent; border: 1px solid var(--rule); color: var(--ink-muted); border-radius: 12px; }
+
+/* Tech stack tags (square-ish, no pill) */
+.tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  border-radius: 2px;
+}
+
+/* ══════════════════════════════════════════════
+   05 — CARDS
+══════════════════════════════════════════════ */
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+
+/* Task card */
+.task-card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.task-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.task-card__description {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.task-card__meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.task-card--overdue  { border-left: 4px solid var(--danger); }
+.task-card--complete { opacity: 0.6; }
+.task-card--active   { border-left: 4px solid var(--accent); }
+
+/* ══════════════════════════════════════════════
+   06 — FORMS
+══════════════════════════════════════════════ */
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(74, 94, 31, 0.12);
+}
+.form-input::placeholder { color: var(--ink-faint); }
+.form-input--error { border-color: var(--danger); }
+.form-input--error:focus { box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12); }
+.form-error {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--danger-text);
+  margin-top: 2px;
+}
+.form-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.form-textarea { resize: vertical; min-height: 96px; }
+
+/* ══════════════════════════════════════════════
+   07 — STATES
+══════════════════════════════════════════════ */
+.info-block {
+  border-left: 3px solid var(--accent);
+  padding: 20px 28px;
+  background: var(--accent-light);
+  border-radius: 0 4px 4px 0;
+}
+.info-block p { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+
+.alert {
+  padding: 14px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.alert--success { background: var(--teal-light);  color: var(--teal);         border: 1px solid var(--teal); }
+.alert--warning { background: var(--gold-light);   color: #7a5c00;             border: 1px solid var(--gold); }
+.alert--error   { background: var(--danger-bg);    color: var(--danger-text);  border: 1px solid var(--danger); }
+.alert--info    { background: var(--accent-light); color: var(--accent);       border: 1px solid var(--accent-mid); }
+
+/* ══════════════════════════════════════════════
+   08 — TABLES
+══════════════════════════════════════════════ */
+.data-table { width: 100%; border-collapse: collapse; border-radius: 0; }
+.data-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+.data-table td {
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--paper); }
+.table-wrap {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   09 — NAVIGATION
+══════════════════════════════════════════════ */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--paper-card);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 24px;
+  height: 56px;
+}
+.navbar__logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  margin-right: 32px;
+}
+.navbar__links { display: flex; gap: 4px; flex: 1; }
+.navbar__link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+.navbar__link:hover        { color: var(--ink); background: var(--paper); }
+.navbar__link--active      { color: var(--accent); background: var(--accent-light); }
+
+/* ══════════════════════════════════════════════
+   10 — EMPTY / LOADING
+══════════════════════════════════════════════ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 40px;
+  background: var(--paper-card);
+  border: 1px dashed var(--rule-strong);
+  border-radius: 8px;
+  text-align: center;
+}
+.empty-state__icon  { font-size: 32px; color: var(--ink-faint); }
+.empty-state__title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); }
+.empty-state__body  { font-size: 14px; color: var(--ink-muted); max-width: 320px; line-height: 1.65; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--paper-warm) 25%, var(--paper) 50%, var(--paper-warm) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+  border-radius: 4px;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div style="margin-bottom: 60px; padding-bottom: 48px; border-bottom: 1px solid var(--rule-strong);">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Task Management App</p>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(36px,6vw,60px);line-height:1.0;letter-spacing:-0.02em;color:var(--ink);margin-bottom:12px;">Component<br><em style="font-style:italic;color:var(--accent);">Style Guide</em></h1>
+    <p style="font-size:15px;color:var(--ink-soft);max-width:520px;line-height:1.75;">Visual reference for all UI components. Tokens defined in <code style="font-family:'DM Mono',monospace;background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">_variables.scss</code>. Every component follows BEM naming with OnPush change detection.</p>
+  </div>
+
+  <!-- 01 — COLOR -->
+  <div class="section">
+    <div class="section-number">01 — Color</div>
+    <h2 class="section-title">Color Tokens</h2>
+
+    <span class="label">Palette</span>
+    <div class="swatch-row">
+      <div class="swatch" style="background:#4a5e1f;flex:3;">
+        <div><span class="swatch-name" style="color:#fff;">$accent</span><span class="swatch-hex" style="color:rgba(255,255,255,0.7);">#4a5e1f — CTAs, links, active states</span></div>
+      </div>
+      <div class="swatch" style="background:#6b8430;flex:1.5;">
+        <div><span class="swatch-name" style="color:#fff;">$accent-mid</span><span class="swatch-hex" style="color:rgba(255,255,255,0.7);">#6b8430 — hover</span></div>
+      </div>
+      <div class="swatch" style="background:#e8efd4;flex:1.5;">
+        <div><span class="swatch-name" style="color:#4a5e1f;">$accent-light</span><span class="swatch-hex" style="color:rgba(74,94,31,0.6);">#e8efd4 — info blocks</span></div>
+      </div>
+    </div>
+    <div class="swatch-row">
+      <div class="swatch" style="background:#1a1a1a;flex:2;">
+        <div><span class="swatch-name" style="color:#fff;">$ink</span><span class="swatch-hex" style="color:rgba(255,255,255,0.6);">#1a1a1a</span></div>
+      </div>
+      <div class="swatch" style="background:#3d3d3a;flex:1.5;">
+        <div><span class="swatch-name" style="color:#fff;">$ink-soft</span><span class="swatch-hex" style="color:rgba(255,255,255,0.6);">#3d3d3a</span></div>
+      </div>
+      <div class="swatch" style="background:#7a7870;flex:1;">
+        <div><span class="swatch-name" style="color:#fff;">$ink-muted</span><span class="swatch-hex" style="color:rgba(255,255,255,0.6);">#7a7870</span></div>
+      </div>
+      <div class="swatch" style="background:#b5b3aa;flex:1;">
+        <div><span class="swatch-name" style="color:#fff;">$ink-faint</span><span class="swatch-hex" style="color:rgba(255,255,255,0.5);">#b5b3aa</span></div>
+      </div>
+    </div>
+    <div class="swatch-row">
+      <div class="swatch" style="background:#f7f5f0;border:1px solid var(--rule);flex:2;">
+        <div><span class="swatch-name" style="color:var(--ink);">$paper</span><span class="swatch-hex" style="color:var(--ink-muted);">#f7f5f0 — app bg</span></div>
+      </div>
+      <div class="swatch" style="background:#ede9e0;border:1px solid var(--rule);flex:1.5;">
+        <div><span class="swatch-name" style="color:var(--ink);">$paper-warm</span><span class="swatch-hex" style="color:var(--ink-muted);">#ede9e0</span></div>
+      </div>
+      <div class="swatch" style="background:#c8960c;flex:1.5;">
+        <div><span class="swatch-name" style="color:#fff;">$gold</span><span class="swatch-hex" style="color:rgba(255,255,255,0.7);">#c8960c</span></div>
+      </div>
+      <div class="swatch" style="background:#1a6b5a;flex:1;">
+        <div><span class="swatch-name" style="color:#fff;">$teal</span><span class="swatch-hex" style="color:rgba(255,255,255,0.6);">#1a6b5a</span></div>
+      </div>
+    </div>
+
+    <span class="label">Semantic Roles</span>
+    <div class="grid-3">
+      <div class="color-meta-card"><div class="color-dot" style="background:var(--accent);"></div><div><p class="name">Accent Olive</p><p class="hex">$accent</p><p class="role">CTAs, links, active nav</p></div></div>
+      <div class="color-meta-card"><div class="color-dot" style="background:var(--teal);"></div><div><p class="name">Teal</p><p class="hex">$teal</p><p class="role">Success, complete, confirm</p></div></div>
+      <div class="color-meta-card"><div class="color-dot" style="background:var(--gold);"></div><div><p class="name">Gold</p><p class="hex">$gold</p><p class="role">Callouts, badges, priority</p></div></div>
+      <div class="color-meta-card"><div class="color-dot" style="background:#e53e3e;"></div><div><p class="name">Danger</p><p class="hex">$danger</p><p class="role">Errors, overdue, destructive</p></div></div>
+      <div class="color-meta-card"><div class="color-dot" style="background:var(--ink);"></div><div><p class="name">Ink</p><p class="hex">$ink</p><p class="role">Headings, primary text</p></div></div>
+      <div class="color-meta-card"><div class="color-dot" style="background:var(--ink-soft);"></div><div><p class="name">Ink Soft</p><p class="hex">$ink-soft</p><p class="role">Body copy — safe at all sizes</p></div></div>
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:#c8960c;line-height:1.7;">⚠ <strong>$ink-muted (#7a7870)</strong> — WCAG AA only at 16px+. Never use for small body text.<br>⚠ <strong>$ink-faint (#b5b3aa)</strong> — Decorative only. Fails WCAG AA at all sizes. Never for readable text.</p>
+  </div>
+
+  <!-- 02 — TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-number">02 — Typography</div>
+    <h2 class="section-title">Type System</h2>
+
+    <span class="label">Typefaces</span>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:32px;">
+      <div style="background:var(--paper-card);border:1px solid var(--rule);padding:24px 28px;">
+        <div style="font-family:'DM Serif Display',serif;font-size:40px;line-height:1.05;letter-spacing:-0.02em;color:var(--ink);">Systems <em style="color:var(--accent);">built right.</em></div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-muted);margin-top:12px;letter-spacing:0.1em;text-transform:uppercase;">DM Serif Display — $font-display — headings, wordmark, hero</p>
+      </div>
+      <div style="background:var(--paper-card);border:1px solid var(--rule);padding:24px 28px;">
+        <div style="font-family:'Instrument Sans',sans-serif;font-size:22px;font-weight:500;color:var(--ink);">Task Management · Full-stack · Angular 17</div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-muted);margin-top:12px;letter-spacing:0.1em;text-transform:uppercase;">Instrument Sans — $font-body — body, UI, navigation, labels</p>
+      </div>
+      <div style="background:var(--paper-card);border:1px solid var(--rule);padding:24px 28px;">
+        <div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--ink-soft);">const tasks = signal&lt;Task[]&gt;([]);<br>// Reactive. Typed. On push.</div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-muted);margin-top:12px;letter-spacing:0.1em;text-transform:uppercase;">DM Mono — $font-mono — code, captions, metadata, labels</p>
+      </div>
+    </div>
+
+    <span class="label">Type Scale</span>
+    <div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-h1</span><span style="font-family:'DM Serif Display',serif;font-size:36px;letter-spacing:-0.01em;color:var(--ink);">My Tasks</span></div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-h2</span><span style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);">Active Projects</span></div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-h3</span><span style="font-family:'Instrument Sans',sans-serif;font-size:18px;font-weight:600;color:var(--ink);">Sprint Backlog</span></div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-body</span><span style="font-family:'Instrument Sans',sans-serif;font-size:16px;color:var(--ink-soft);">Drag tasks into the active sprint to start tracking progress against your current milestone.</span></div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-sm</span><span style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--ink-soft);">Last updated 3 hours ago by Ethan Segovia</span></div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-caption</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">Angular · TypeScript · .NET · 2025</span></div>
+      <div class="type-scale-row"><span class="type-scale-code">$text-label</span><span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);">Due Date &amp; Priority</span></div>
+    </div>
+  </div>
+
+  <!-- 03 — BUTTONS -->
+  <div class="section">
+    <div class="section-number">03 — Buttons</div>
+    <h2 class="section-title">Buttons</h2>
+
+    <span class="label">Variants</span>
+    <div class="component-row">
+      <button class="btn btn--primary">Create Task</button>
+      <button class="btn btn--secondary">Edit</button>
+      <button class="btn btn--ghost">Cancel</button>
+      <button class="btn btn--danger">Delete</button>
+    </div>
+
+    <span class="label">Sizes</span>
+    <div class="component-row">
+      <button class="btn btn--primary btn--sm">Small</button>
+      <button class="btn btn--primary">Default</button>
+      <button class="btn btn--primary btn--lg">Large</button>
+    </div>
+
+    <span class="label">Disabled</span>
+    <div class="component-row">
+      <button class="btn btn--primary" disabled>Create Task</button>
+      <button class="btn btn--secondary" disabled>Edit</button>
+      <button class="btn btn--ghost" disabled>Cancel</button>
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">BEM class: <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">.btn--{variant}</code> · Radius: <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">$radius-sm (4px)</code> · Focus ring: 2px solid $accent</p>
+  </div>
+
+  <!-- 04 — BADGES -->
+  <div class="section">
+    <div class="section-number">04 — Badges &amp; Tags</div>
+    <h2 class="section-title">Badges &amp; Tags</h2>
+
+    <span class="label">Status Badges (pill)</span>
+    <div class="component-row">
+      <span class="badge badge--olive">In Progress</span>
+      <span class="badge badge--teal">Complete</span>
+      <span class="badge badge--gold">High Priority</span>
+      <span class="badge badge--danger">Overdue</span>
+      <span class="badge badge--neutral">Backlog</span>
+      <span class="badge badge--outline">Draft</span>
+    </div>
+
+    <span class="label">Tech Stack Tags (square)</span>
+    <div class="component-row">
+      <span class="tag">Angular</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">.NET</span>
+      <span class="tag">RxJS</span>
+      <span class="tag">Signals</span>
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">Badges use <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">$font-mono</code> at 10px · Tags use <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">$radius-sm</code> · Never use $ink-faint for badge text</p>
+  </div>
+
+  <!-- 05 — CARDS -->
+  <div class="section">
+    <div class="section-number">05 — Cards</div>
+    <h2 class="section-title">Task Cards</h2>
+
+    <span class="label">States</span>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+
+      <div class="task-card task-card--active">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <p class="task-card__title">Implement drag-and-drop board reordering</p>
+          <span class="badge badge--olive">In Progress</span>
+        </div>
+        <p class="task-card__description">Wire CDK DragDrop to the task service BehaviorSubject. Persist order in the .NET API on drop.</p>
+        <div class="task-card__meta">
+          <span class="tag">Angular CDK</span>
+          <span class="tag">RxJS</span>
+          <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-muted);">Due Apr 30</span>
+        </div>
+      </div>
+
+      <div class="task-card task-card--overdue">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <p class="task-card__title">Resolve refresh token race condition</p>
+          <span class="badge badge--danger">Overdue</span>
+        </div>
+        <p class="task-card__description">Concurrent requests on expiry cause duplicate refresh calls. Use switchMap in the auth interceptor.</p>
+        <div class="task-card__meta">
+          <span class="tag">Auth</span>
+          <span class="tag">Interceptor</span>
+          <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--danger-text);">Was Apr 20</span>
+        </div>
+      </div>
+
+      <div class="task-card task-card--complete">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <p class="task-card__title">Scaffold standalone component architecture</p>
+          <span class="badge badge--teal">Complete</span>
+        </div>
+        <p class="task-card__description">All components use standalone: true, OnPush, inject() DI pattern, and co-located specs.</p>
+        <div class="task-card__meta">
+          <span class="tag">Angular 17</span>
+          <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-muted);">Apr 15</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">Modifier classes: <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">.task-card--active</code> · <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">.task-card--overdue</code> · <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">.task-card--complete</code></p>
+  </div>
+
+  <!-- 06 — FORMS -->
+  <div class="section">
+    <div class="section-number">06 — Forms</div>
+    <h2 class="section-title">Form Controls</h2>
+
+    <span class="label">Input States</span>
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:480px;">
+      <div class="form-group">
+        <label class="form-label">Task Title</label>
+        <input class="form-input" type="text" placeholder="e.g. Fix auth interceptor race condition">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Priority</label>
+        <select class="form-select">
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" placeholder="What needs to be done?"></textarea>
+        <span class="form-hint">Supports Markdown. Shown on the task detail page.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Due Date (Error state)</label>
+        <input class="form-input form-input--error" type="date">
+        <span class="form-error">Due date cannot be in the past.</span>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">Focus ring: <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">box-shadow: 0 0 0 3px rgba(74,94,31,0.12)</code> · Error ring uses $danger. All labels use $font-mono at $text-label.</p>
+  </div>
+
+  <!-- 07 — ALERTS -->
+  <div class="section">
+    <div class="section-number">07 — Alerts &amp; States</div>
+    <h2 class="section-title">Alerts, Info Blocks &amp; Empty States</h2>
+
+    <span class="label">Alerts</span>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
+      <div class="alert alert--success">Task marked complete and synced to the .NET API.</div>
+      <div class="alert alert--warning">⚠ Your session expires in 5 minutes. Save your work.</div>
+      <div class="alert alert--error">Failed to create task. Check your connection and try again.</div>
+      <div class="alert alert--info">Drag tasks to reorder them within the board column.</div>
+    </div>
+
+    <span class="label">Info Block (accent left border)</span>
+    <div class="info-block" style="margin-bottom:32px;">
+      <p>This component uses <strong>OnPush</strong> change detection. Pass data via signals or immutable <code style="font-family:'DM Mono',monospace;background:var(--paper-warm);padding:1px 5px;border-radius:3px;">@Input()</code> — never mutate objects directly.</p>
+    </div>
+
+    <span class="label">Empty State</span>
+    <div class="empty-state">
+      <div class="empty-state__icon">◌</div>
+      <p class="empty-state__title">No tasks yet</p>
+      <p class="empty-state__body">Create your first task to start tracking work. Drag it into a column to set its status.</p>
+      <button class="btn btn--primary" style="margin-top:8px;">Create Task</button>
+    </div>
+
+    <span class="label" style="margin-top:32px;">Skeleton Loader</span>
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:400px;">
+      <div class="skeleton" style="height:20px;width:60%;"></div>
+      <div class="skeleton" style="height:14px;width:90%;"></div>
+      <div class="skeleton" style="height:14px;width:75%;"></div>
+    </div>
+  </div>
+
+  <!-- 08 — TABLE -->
+  <div class="section">
+    <div class="section-number">08 — Tables</div>
+    <h2 class="section-title">Data Tables</h2>
+
+    <span class="label">Task List Table</span>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Due</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Implement drag-and-drop board</td>
+            <td><span class="badge badge--olive">In Progress</span></td>
+            <td><span class="badge badge--gold">High</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">Apr 30</td>
+          </tr>
+          <tr>
+            <td>Fix refresh token race condition</td>
+            <td><span class="badge badge--danger">Overdue</span></td>
+            <td><span class="badge badge--danger">Critical</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--danger-text);">Apr 20</td>
+          </tr>
+          <tr>
+            <td>Scaffold standalone components</td>
+            <td><span class="badge badge--teal">Complete</span></td>
+            <td><span class="badge badge--neutral">Medium</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted);">Apr 15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">Tables use <code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:3px;">$radius-none</code> per brand spec. Headers use $font-mono at $text-label. Hover row: $paper bg.</p>
+  </div>
+
+  <!-- 09 — NAV -->
+  <div class="section">
+    <div class="section-number">09 — Navigation</div>
+    <h2 class="section-title">Navbar</h2>
+
+    <span class="label">AppNavbarComponent</span>
+    <div class="navbar" style="border-radius:4px;border:1px solid var(--rule);">
+      <span class="navbar__logo">ES</span>
+      <nav class="navbar__links">
+        <a href="#" class="navbar__link navbar__link--active">Tasks</a>
+        <a href="#" class="navbar__link">Projects</a>
+        <a href="#" class="navbar__link">Settings</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">Ethan Segovia</span>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-style:italic;color:#fff;font-size:16px;">E</div>
+      </div>
+    </div>
+
+    <hr class="rule">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-muted);">Active link: $accent-light bg + $accent text. Logo mark: DM Serif Display Italic at $accent. Height: 56px fixed.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="padding-top:48px;border-top:1px solid var(--rule-strong);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);">Task Management App — Component Style Guide · v1.0 · 2025</p>
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);">Internal use — tokens in src/styles/_variables.scss</p>
+  </div>
+
+</div>
+</body>
+</html>

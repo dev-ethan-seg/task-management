@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+// ── Label (DM Mono uppercase — nav eyebrows, section numbers) ──
+@mixin label {
+  font-family: $font-mono;
+  font-size: $text-label;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $ink-muted;
+}
+
+// ── Mono accent label (section numbers, eyebrows in olive) ─────
+@mixin label-accent {
+  @include label;
+  color: $accent;
+}
+
+// ── Card surface ───────────────────────────────────────────────
+@mixin card {
+  background: $paper-card;
+  border: 1px solid $rule;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+}
+
+// ── Accent left-border block (info / note) ─────────────────────
+@mixin info-block {
+  border-left: 3px solid $accent;
+  padding: $space-lg $space-xl;
+  background: $accent-light;
+}
+
+// ── Mobile breakpoint ──────────────────────────────────────────
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
