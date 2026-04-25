@@ -1,0 +1,24 @@
+@use 'variables' as *;
+
+.task-list {
+  padding: $space-xl;
+
+  &__title {
+    font-family: $font-display;
+    font-size: $text-h1;
+    color: $ink;
+    margin-bottom: $space-xl;
+  }
+
+  &__item {
+    padding: $space-md;
+    border-bottom: 1px solid $rule;
+    font-size: $text-body;
+    color: $ink-soft;
+  }
+
+  &__empty {
+    font-size: $text-sm;
+    color: $ink-muted;
+  }
+}
